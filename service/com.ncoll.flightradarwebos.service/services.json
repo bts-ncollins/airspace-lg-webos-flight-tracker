@@ -1,0 +1,7 @@
+{
+  "id": "com.ncoll.flightradarwebos.service",
+  "description": "OpenSky flight data service",
+  "services": [
+    { "name": "com.ncoll.flightradarwebos.service", "description": "OpenSky flight data service" }
+  ]
+}

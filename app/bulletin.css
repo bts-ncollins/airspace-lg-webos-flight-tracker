@@ -1,0 +1,25 @@
+#family.bedtime .play {
+  bottom: 1.4vw;
+  right: 4vw;
+  width: auto;
+  gap: 1vw;
+}
+#family.bedtime button {
+  font:
+    bold 1.35vw Arial,
+    sans-serif;
+  border: 0;
+  border-radius: 0.45vw;
+  background: #253b62;
+  color: #f7f4e2;
+  padding: 0.76em 1.1em;
+}
+#family.bedtime button:focus,
+#family.bedtime button:hover {
+  background: #ffcd87;
+  color: #1a1937;
+}
+#family.bedtime .return {
+  top: 1.35vw;
+  right: 4vw;
+}

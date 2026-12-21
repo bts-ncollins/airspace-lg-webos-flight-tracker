@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Airspace</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="portrait.css" />
+    <link rel="stylesheet" href="journal.css" />
+    <link rel="stylesheet" href="family.css" />
+    <link rel="stylesheet" href="bulletin.css" />
+  </head>
+  <body>
+    <main id="radar">
+      <header>
+        <img src="icon.png" alt="" /><strong>AIRSPACE</strong>
+        <button id="area"></button>
+        <span id="status" role="status"></span>
+      </header>
+      <div class="split">
+        <canvas
+          id="scope"
+          width="840"
+          height="840"
+          aria-label="Radar centred on the active location"
+        ></canvas>
+        <section>
+          <div class="heading">
+            <h1>Nearby traffic</h1>
+            <span id="count"></span>
+          </div>
+          <div id="flightProfile">
+            <canvas id="profile" width="720" height="270" aria-hidden="true"></canvas>
+            <div>
+              <strong id="airline"></strong>
+              <div id="routeLine"></div>
+              <div id="callsign"></div>
+              <div id="vector"></div>
+            </div>
+          </div>
+          <div class="columns">
+            <span>Airline &amp; route</span><span>Flight</span><span>Range</span><span>Altitude</span>
+          </div>
+          <div id="board"></div>
+          <div id="detail"></div>
+        </section>
+      </div>
+    </main>
+    <div id="sky-stage">
+      <canvas hidden id="portrait" width="1920" height="1080" aria-label="Aircraft portraits"></canvas>
+      <svg hidden id="paper-plane" aria-hidden="true" viewBox="-32 -32 64 64">
+        <path d="M-7 1L-9 18L31 -13Z"/>
+        <path d="M-31 -7L-7 1L31 -13Z"/>
+        <path d="M-4 5L5 21L31 -13Z"/>
+      </svg>
+    </div>
+    <footer>
+      <span id="hint"></span>
+      <button id="flights"><i></i>Flights</button>
+      <button id="dashboards"><i></i>Dashboards</button>
+      <button id="locations"><i></i>Locations</button>
+      <button id="settings"><i></i>Settings</button>
+    </footer>
+    <dialog aria-labelledby="title">
+      <h2 id="title"></h2>
+      <div id="options"></div>
+      <button id="close">Back</button>
+    </dialog>
+    <script src="webOSTVjs-1.2.13/webOSTV.js"></script>
+    <script src="home.local.js"></script>
+    <script src="uk-time.js"></script>
+    <script src="storage.js"></script>
+    <script src="traffic.js"></script>
+    <script src="radar.js"></script>
+    <script src="fleet/a35k.js"></script>
+    <script src="fleet/fleet.js"></script>
+    <script src="night-sky.js"></script>
+    <script src="portrait.js"></script>
+    <script src="cards.js"></script>
+    <script src="airports.js"></script>
+    <script src="itinerary.js"></script>
+    <script src="chapters.js"></script>
+    <script src="journal.js"></script>
+    <script src="lookout.js"></script>
+    <script src="questions.js"></script>
+    <script src="narrator.js"></script>
+    <script src="academy.js"></script>
+    <script src="cat-chat.js"></script>
+    <script src="catwatch.js"></script>
+    <script src="presenters.js"></script>
+    <script src="bulletin.js"></script>
+    <script src="stations.js"></script>
+    <script src="terrace.js"></script>
+    <script src="family.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>

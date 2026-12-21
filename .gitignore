@@ -1,0 +1,53 @@
+# Dependencies, build products and local captures
+node_modules/
+/dist/
+/coverage/
+*.ipk
+*.ipk.tmp
+*.log
+*.tmp
+*.part
+
+# Generated at test, development or packaging time
+/app/webOSTVjs-*/
+/app/quiz-voice.js
+/service/*/aircraft.local.bin
+
+# Personal location, TV provisioning and service state
+/app/home.local.js
+/service/*/installer.pub
+.private/
+.com.ncoll.flightradarwebos/
+.ssh/
+.ares/
+.aresconfig
+novacom-devices.json
+opensky.json
+openai.json
+credentials.json
+client_secret*.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.ppk
+.env
+.env.*
+!.env.example
+*.local.json
+*.local.js
+
+# Developer-only tools and overrides (shared .agents/skills stay in Git)
+.claude/
+AGENTS.override.md
+AGENTS.local.md
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+Desktop.ini

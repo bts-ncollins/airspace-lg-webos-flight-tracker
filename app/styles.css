@@ -1,0 +1,407 @@
+:root {
+  color-scheme: dark;
+  font:
+    1.35vw Arial,
+    sans-serif;
+  color: #edf5f6;
+  background: #000;
+  --mint: #7af1d0;
+  --gold: #ffce72;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2 {
+  margin: 0;
+}
+body {
+  overflow: hidden;
+}
+[hidden] {
+  display: none !important;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  padding: 0.56em 0.76em;
+  border-radius: 0.25em;
+}
+button:hover {
+  background: #19333d;
+}
+button:focus-visible {
+  outline: 0.13em solid var(--mint);
+  outline-offset: 2px;
+}
+header,
+footer,
+.heading,
+.row {
+  display: flex;
+  align-items: center;
+}
+header,
+footer {
+  padding: 0 3.8vw;
+  gap: 0.55vw;
+  height: 5.2vw;
+}
+header {
+  border-bottom: 1px solid #203239;
+}
+header img {
+  width: 3vw;
+}
+header strong {
+  letter-spacing: 0.19em;
+  margin-right: 2vw;
+}
+#radar {
+  font-family: 'Trebuchet MS', Arial, sans-serif;
+  color: #fff1db;
+  --gold: #ffb166;
+}
+#radar header {
+  background: #191329;
+  border: none;
+}
+#radar header img {
+  filter: hue-rotate(110deg);
+}
+#radar #status,
+#radar #count,
+#radar #detail {
+  color: #e5ccec;
+}
+#radar #status.fault {
+  color: var(--gold);
+}
+#radar .row:hover,
+#radar header button:hover {
+  background: #644870;
+}
+#radar:not([hidden]) ~ footer {
+  background: #191329;
+  color: #fff1db;
+}
+#radar:not([hidden]) ~ footer #hint {
+  color: #ddc6f1;
+}
+#area {
+  color: #ffbe99;
+  max-width: 39vw;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+#status.fault {
+  color: var(--gold);
+}
+#scope,
+#options .editor {
+  cursor: pointer;
+}
+#status,
+#count {
+  margin-left: auto;
+  font-size: 1.15vw;
+  color: #bacecf;
+}
+.split {
+  display: grid;
+  grid-template-columns: 52% 48%;
+  align-items: center;
+  height: 45.85vw;
+  background: linear-gradient(165deg, #191329 28%, #302042 77%, #55324e);
+}
+#scope {
+  width: 44vw;
+  justify-self: center;
+}
+section {
+  padding-right: 4vw;
+}
+h1,
+h2 {
+  font-size: 2.1vw;
+}
+.heading {
+  margin-bottom: 0.55vw;
+}
+#flightProfile {
+  display: flex;
+  align-items: center;
+  gap: 1vw;
+  height: 10vw;
+  border-radius: 1.5vw;
+  background: linear-gradient(105deg, #573665, #3b2c55);
+  padding: 0 1vw;
+}
+#profile {
+  width: 15.5vw;
+}
+#flightProfile > div {
+  min-width: 0;
+}
+#airline {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 1.85vw;
+  color: var(--gold);
+}
+#callsign,
+#vector {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  font-size: 1.14vw;
+  margin-top: 0.42vw;
+}
+#vector {
+  color: #ffddc9;
+}
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6.6vw 7.65vw 6.7vw;
+  text-align: right;
+  padding: 1.15vw 1.05vw 0.6vw 1.31vw;
+  color: #e0c0ed;
+  text-transform: uppercase;
+  font-size: 1.05vw;
+  letter-spacing: 0.14em;
+}
+.columns span:first-child {
+  text-align: left;
+}
+#board {
+  height: 22.5vw;
+}
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6.6vw 7.65vw 6.7vw;
+  text-align: left;
+  width: 100%;
+  height: 3.75vw;
+  padding: 0.2vw 1.05vw;
+  font-size: 1.16vw;
+  border-radius: 0;
+  border-bottom: 1px solid #704d77;
+  background: transparent;
+  border-left: 0.28vw solid transparent;
+  font-variant-numeric: tabular-nums;
+}
+.row strong {
+  color: #fff0cf;
+}
+.row span {
+  text-align: right;
+}
+.row[aria-pressed='true'] {
+  border-left-color: var(--gold);
+  background: #54304c;
+}
+.row[aria-pressed='true'] strong {
+  color: var(--gold);
+}
+#detail {
+  height: 1.6vw;
+  margin-top: 0.95vw;
+  color: #bdd3d7;
+  font-size: 1.25vw;
+}
+#portrait {
+  width: 100vw;
+  display: block;
+}
+footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: #000;
+  font-size: 1.2vw;
+}
+#hint {
+  margin-right: auto;
+  color: #b3c9cf;
+}
+i {
+  display: inline-block;
+  width: 0.62em;
+  height: 0.62em;
+  border-radius: 50%;
+  margin-right: 0.45em;
+  background: #ff6469;
+}
+#dashboards i {
+  background: #54dd8e;
+}
+#locations i {
+  background: var(--gold);
+}
+#settings i {
+  background: #569eff;
+}
+.ambient footer {
+  visibility: hidden;
+}
+dialog {
+  width: 44vw;
+  max-height: 90vh;
+  background: #081820;
+  color: inherit;
+  border: 1px solid #385463;
+  padding: 2vw;
+  border-radius: 0.7vw;
+}
+dialog::backdrop {
+  background: #000b;
+}
+#options {
+  display: grid;
+  gap: 0.65vw;
+  margin: 1.3vw 0;
+}
+#options button {
+  overflow-wrap: anywhere;
+  text-align: left;
+  background: #132d36;
+  padding: 0.8em;
+}
+#options button:hover {
+  background: #234652;
+}
+#options button[aria-pressed='true'],
+#close {
+  color: var(--mint);
+}
+#options:not(.gallery) button[aria-pressed]::after {
+  content: 'Off';
+  color: #bdd3d7;
+  float: right;
+}
+#options:not(.gallery) button[aria-pressed='true']::after {
+  content: 'On';
+  color: var(--mint);
+}
+#options:not(.gallery) button[aria-pressed]:has(small)::after {
+  display: none;
+}
+#options.gallery {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1vw;
+}
+#options.gallery button {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  position: relative;
+}
+.gallery b {
+  font-size: 1vw;
+  position: absolute;
+  right: 1.1vw;
+  top: 1.1vw;
+  padding: 0.35em 0.65em;
+  color: #041515;
+  background: var(--mint);
+}
+dialog h2 {
+  overflow-wrap: anywhere;
+}
+dialog button:focus {
+  outline: 0.15vw solid var(--mint);
+  outline-offset: 2px;
+}
+dialog button {
+  scroll-margin: 2vw;
+}
+#options label {
+  display: grid;
+  gap: 0.45em;
+}
+#options input {
+  font: inherit;
+  padding: 0.55em;
+  background: #031016;
+  border: 1px solid #759396;
+}
+#options input:focus {
+  outline: 2px solid var(--mint);
+}
+#options .editor {
+  width: 20vw;
+  justify-self: center;
+}
+#options p {
+  font-size: 1.13vw;
+  text-align: center;
+  margin: 0;
+}
+dialog.wide {
+  width: 92vw;
+}
+.gallery canvas {
+  width: 100%;
+  background: black;
+  display: block;
+  margin-bottom: 0.8em;
+}
+small {
+  display: block;
+  color: #bdd3d7;
+  margin-top: 0.3em;
+  font-size: 1.1vw;
+}
+@media (max-aspect-ratio: 16/9) {
+  body {
+    position: relative;
+    height: 56.25vw;
+    top: calc(50vh - 28.125vw);
+  }
+}
+#routeLine {
+  color: #ffd8a1;
+  font-weight: bold;
+  margin-top: 0.4vw;
+  font-size: 1.44vw;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+#routeLine:empty {
+  display: none;
+}
+.row strong,
+.row small {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.row strong {
+  font-size: 1.25vw;
+}
+.row small {
+  color: #f0d5eb;
+  font-size: 1.09vw;
+  margin-top: 0.12vw;
+}
+.row > div {
+  min-width: 0;
+}
+#flightProfile > div {
+  flex: 1;
+}
+
+#storage-warning {
+  position:fixed; top:5vh; left:12vw; width:76vw; z-index:100;
+  padding:1vw; background:#50232a; color:white; font: bold 1.5vw sans-serif;
+  text-align:center; pointer-events:none;
+}

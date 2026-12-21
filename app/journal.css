@@ -1,0 +1,566 @@
+#journal {
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+  max-height: none;
+  max-width: none;
+  border: none;
+  border-radius: 0;
+  padding: 3vw 4vw;
+  color: #f4f1eb;
+  background: #000;
+  overflow: hidden;
+}
+#journal[open] {
+  display: grid;
+  grid-template-rows: 4vw minmax(0, 1fr) 4vw;
+}
+#journal::backdrop {
+  background: #01091477;
+}
+#journal.drawer {
+  margin-left: auto;
+  width: 42vw;
+  border-left: 0.1vw solid #3a5062;
+  background: #08131e;
+  padding: 2vw 2.3vw;
+}
+.journalHeader,
+.journalKeys {
+  display: flex;
+  align-items: center;
+  gap: 0.7vw;
+}
+.journalHeader {
+  justify-content: space-between;
+  color: #adbfce;
+  font-size: 1.26vw;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.journalKeys {
+  justify-content: center;
+}
+.journalKeys button {
+  font-size: 1.3vw;
+  padding: 0.78em 1.3em;
+  border-radius: 0.46vw;
+  background: #132332;
+  color: #c2dbed;
+}
+.journalKeys button:disabled {
+  opacity: 0.42;
+}
+.journalKeys button:focus {
+  outline: 0.17vw solid #77efc8;
+  color: white;
+  background: #173845;
+}
+#journal.drawer button {
+  padding: 0.74em 0.6em;
+  font-size: 1.2vw;
+}
+.spread {
+  display: grid;
+  grid-template-columns: 56% 1fr;
+  gap: 3vw;
+  align-items: center;
+  min-height: 0;
+}
+.spread canvas {
+  width: 100%;
+  display: block;
+}
+.spread canvas[hidden] + .letter {
+  grid-column: 1/-1;
+  justify-self: center;
+  text-align: center;
+  max-width: 42vw;
+}
+.letter h2 {
+  font:
+    normal 3.65vw/1.07 Georgia,
+    serif;
+  margin: 0.8vw 0 1.45vw;
+  overflow-wrap: anywhere;
+}
+.letter p {
+  font:
+    1.8vw/1.42 Georgia,
+    serif;
+  margin: 0 0 1.7vw;
+  overflow-wrap: anywhere;
+  color: #dfebee;
+}
+.letter .byline {
+  color: #7af1d0;
+  font-size: 1.35vw;
+  white-space: pre-wrap;
+}
+.letter .source {
+  color: #a4b5c0;
+  font-size: 1.15vw;
+}
+.drawer .spread {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1vw;
+  align-items: stretch;
+}
+.drawer .spread canvas {
+  max-height: 18vw;
+  object-fit: contain;
+}
+.drawer:not(.postcard) canvas {
+  max-height: 14vw;
+  object-fit: cover;
+}
+.drawer .letter h2 {
+  font-size: 2.35vw;
+  margin: 0.7vw 0;
+}
+.drawer .letter p {
+  font-size: 1.52vw;
+  line-height: 1.32;
+  margin-bottom: 1vw;
+}
+.reading .journalKeys,
+.reading .journalHeader {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #journal.drawer[open]:not(.still) {
+    animation: unfold 0.28s ease-out;
+  }
+  @keyframes unfold {
+    from {
+      transform: translateX(100%);
+    }
+  }
+}
+
+dialog.wide {
+  width: 90vw;
+  overflow: hidden;
+  background: #08121f;
+  padding: 2.35vw 2.65vw;
+  border-radius: 1.2vw;
+}
+.wide h2 {
+  font-size: 2.45vw;
+  letter-spacing: -0.035em;
+}
+#options.gallery {
+  position: relative;
+  display: grid;
+  grid-template: repeat(var(--gallery-rows), min(5.3vw, calc(30vw / var(--gallery-rows) - 0.7vw))) / 18vw 18vw;
+  grid-auto-flow: column;
+  gap: 0.75vw;
+  margin-top: 2.1vw;
+  margin-bottom: 1.5vw;
+}
+#options.gallery button {
+  justify-content: center;
+  padding: 0 1.18vw;
+  background: #122438;
+  color: #deebf6;
+  font-weight: bold;
+  font-size: 1.42vw;
+  border-radius: 0.54vw;
+}
+#options.gallery button:focus {
+  background: #214f71;
+  color: white;
+  outline: 0.19vw solid #7af1d0;
+}
+#options.gallery button[aria-pressed='true'] {
+  color: #82f4c9;
+}
+#options.gallery b {
+  position: static;
+  background: none;
+  padding: 0;
+  color: #82f4c9;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  font-size: 1.05vw;
+  margin-top: 0.28vw;
+}
+.scene-preview {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44vw;
+}
+.scene-preview canvas {
+  height: 22vw;
+  object-fit: contain;
+  background: #000;
+  border-radius: 0.6vw;
+  margin: 0;
+}
+.scene-preview h3 {
+  font-size: 1.87vw;
+  margin: 0.94vw 0 0.24vw;
+}
+.scene-preview span {
+  color: #d8e5ed;
+  font-size: 1.28vw;
+}
+#options .scene-preview p {
+  text-align: left;
+  font-size: 1.18vw;
+  color: #95e2ce;
+  white-space: pre-wrap;
+  margin-top: 0.75vw;
+}
+#options .navHint {
+  position: absolute;
+  right: 0;
+  top: -4.4vw;
+  font-size: 1.18vw;
+  white-space: pre;
+}
+.wide #close {
+  font-size: 1.2vw;
+}
+.itinerary:empty,
+.letter .source:empty {
+  display: none;
+}
+.itinerary {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1fr;
+  gap: 0.72vw 0.45vw;
+  font-size: 1.24vw;
+  font-variant-numeric: tabular-nums;
+  color: #f9f5e6;
+  margin-bottom: 0.9vw;
+}
+.itinerary span:first-child {
+  grid-column: 1/-1;
+  color: #ffc983;
+  font-size: 1.42vw;
+  padding: 0.83vw 0;
+  border-top: 1px solid #50616a;
+}
+.itinerary span:nth-child(n + 2):nth-child(-n + 4) {
+  font-size: 1.04vw;
+  color: #97c9c4;
+}
+#journal.postcard .letter p {
+  font-size: 1.58vw;
+  line-height: 1.31;
+  margin-bottom: 1vw;
+}
+#journal.postcard .letter h2 {
+  font-size: 3vw;
+  margin: 0.65vw 0 0.95vw;
+}
+#journal.drawer.postcard .spread canvas {
+  max-height: 13vw;
+}
+#journal.drawer.postcard .letter h2 {
+  font-size: 2.12vw;
+  margin: 0.4vw 0;
+}
+#journal.drawer.postcard .letter p {
+  font-size: 1.32vw;
+}
+#journal.drawer.postcard .itinerary {
+  gap: 0.42vw;
+  font-size: 1.1vw;
+}
+
+/* Storyteller shares the remote controls with Postcards. The coast and
+   aircraft occupy independent layers so the painted horizon stays still. */
+#journal.storybook {
+  --coast: url('story/night.jpg');
+  background: #001027;
+  color: #fffaea;
+  padding: 0;
+  display: none;
+}
+#journal.storybook[open] {
+  display: block;
+}
+.storybook::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, #00102899, transparent 22%, transparent 51%, #00102799 65%, #001027e6 95%),
+    linear-gradient(25deg, #001027 12%, transparent 50%),
+    var(--coast) center / 100% 100% no-repeat;
+}
+.storybook .journalHeader,
+.storybook .storyRoute {
+  position: absolute;
+  top: 3.35vw;
+  color: #fff7dc;
+  opacity: 1;
+  text-shadow: 0 2px 9px #001535b3;
+}
+.storybook .journalHeader {
+  left: 10vw;
+  text-transform: none;
+  letter-spacing: 0;
+  gap: 1.1vw;
+}
+.storybook #journalTitle {
+  font:
+    italic bold 2.4vw Georgia,
+    serif;
+}
+.storybook #journalCount {
+  font:
+    bold 1.25vw Arial,
+    sans-serif;
+}
+.storyRoute {
+  display: none;
+}
+.storybook .storyRoute {
+  display: grid;
+  right: 4.5vw;
+  text-align: right;
+  max-width: 56%;
+  gap: 0.3vw;
+}
+.storyRoute strong,
+.storyRoute span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.storyRoute strong {
+  font:
+    bold 2.15vw Georgia,
+    serif;
+}
+.storyRoute span {
+  font-size: 1.38vw;
+}
+.storybook .spread {
+  display: block;
+}
+#journal.storybook .spread canvas {
+  position: absolute;
+  left: 25%;
+  top: 15%;
+  width: 48%;
+  height: 31%;
+  object-fit: cover;
+  max-height: none;
+  filter: drop-shadow(0 0.34vw 0.25vw #0021404d);
+}
+#journal.storybook .letter {
+  position: absolute;
+  left: 4.6vw;
+  top: 64.5%;
+  width: 64vw;
+  text-align: left;
+  max-width: none;
+  text-shadow: 0 2px 6px #001027;
+}
+.storybook .letter h2,
+.storybook .letter .byline {
+  display: inline;
+  color: #ffd37e;
+  font:
+    bold 1.45vw/1.2 Arial,
+    sans-serif;
+  margin: 0;
+}
+.storybook .letter .byline {
+  white-space: normal;
+  font-weight: normal;
+}
+.storybook .letter .byline:not(:empty)::after {
+  content: '  /  ';
+  color: #9caeba;
+  white-space: pre;
+}
+.storybook .letter p {
+  color: #fff8e9;
+  font:
+    2.13vw/1.24 Georgia,
+    serif;
+  margin: 0.7vw 0 0;
+}
+.storybook .letter.long p {
+  font-size: 1.77vw;
+}
+.storybook .letter .source {
+  position: fixed;
+  left: 4.6vw;
+  bottom: 2.7vw;
+  color: #d4dfeb;
+  font-size: 1.15vw;
+}
+.storybook .journalKeys {
+  position: absolute;
+  right: 4vw;
+  bottom: 1.9vw;
+  gap: 0.4vw;
+  transition: opacity 0.3s;
+}
+#journal.storybook button {
+  padding: 0.62em 1em;
+  background: #03152ae8;
+  color: #fff5d9;
+  border-radius: 2em;
+  font:
+    bold 1.24vw Arial,
+    sans-serif;
+}
+#journal.storybook button:is(:focus, :hover) {
+  color: #191323;
+  background: #ffcf67;
+  outline: 0.15vw solid #fff7dc;
+}
+#journal.storybook.drawer {
+  width: 43vw;
+  border: 0;
+}
+.storybook.drawer::before {
+  bottom: 46%;
+  background:
+    linear-gradient(#03152a88, transparent 20%, transparent 46%, #001027 80%),
+    var(--coast) top / 100% 80% no-repeat;
+}
+#journal.storybook.drawer .spread canvas {
+  width: 64%;
+  left: 18%;
+  height: 19%;
+  top: 7%;
+}
+.storybook.drawer .journalHeader {
+  top: 1.35vw;
+  left: 4.5vw;
+}
+.storybook.drawer #journalTitle {
+  font-size: 1.76vw;
+}
+.storybook.drawer .storyRoute {
+  top: 21.5vw;
+  left: 2.8vw;
+  right: 2.8vw;
+  text-align: left;
+  max-width: none;
+}
+#journal.storybook.drawer .letter {
+  top: 51%;
+  left: 2.8vw;
+  width: 37.4vw;
+}
+.storybook.drawer .letter p {
+  font-size: 1.82vw;
+}
+.storybook.drawer .letter.long p {
+  font-size: 1.65vw;
+}
+.storybook.drawer .letter .byline,
+.storybook.drawer .letter h2 {
+  font-size: 1.19vw;
+}
+.storybook.drawer .letter .source {
+  position: static;
+  display: block;
+  margin-top: 1vw;
+}
+.storybook.drawer .letter .source:empty {
+  display: none;
+}
+.storybook.drawer .journalKeys {
+  left: 0;
+  right: 0;
+  bottom: 2.3vw;
+}
+#journal.storybook.drawer button {
+  font-size: 1.16vw;
+  padding: 0.72em 0.85em;
+}
+.storybook .storyIndex {
+  position: absolute;
+  top: 56%;
+  left: 4.1vw;
+  display: flex;
+  align-items: center;
+  font:
+    bold 1.4vw Arial,
+    sans-serif;
+  color: #fff6da;
+  background: #06162bed;
+  border-radius: 3em;
+  white-space: pre;
+}
+#journal.storybook .storyIndex button {
+  padding: 0 0.62em 0.1em;
+  font:
+    bold 2.4vw/1.22 Georgia,
+    serif;
+  color: #ffd47d;
+  background: transparent;
+}
+#journal.storybook .storyIndex button:is(:hover, :focus) {
+  color: #102338;
+  background: #ffd47d;
+}
+#journal.storybook:not(.drawer) .letter .source {
+  max-width: 30vw;
+}
+#journal.storybook.drawer .storyIndex {
+  top: 16.8vw;
+  left: 2.2vw;
+  font-size: 1.2vw;
+}
+#journal.storybook.drawer .journalKeys {
+  gap: 0.2vw;
+}
+#journal.storybook.drawer .journalKeys button {
+  font-size: 1.1vw;
+  padding: 0.76em 0.6em;
+}
+#journal.storybook.drawer .letter.long p {
+  font-size: 1.52vw;
+}
+#journal.storybook.drawer .letter .source {
+  font-size: 1.12vw;
+  margin-top: 0.5vw;
+}
+#journal.storybook.drawer .letter {
+  top: 50%;
+}
+#journal.storybook.drawer .storyRoute {
+  top: 21vw;
+}
+#journal.storybook[data-scene='cats1'] .spread canvas {
+  left: 15%;
+  top: 15%;
+  width: 39%;
+  height: 24%;
+}
+#journal.storybook[data-scene='cats0'] .spread canvas {
+  left: 34%;
+  top: 13%;
+  width: 34%;
+  height: 21%;
+}
+#journal.storybook.drawer[data-scene^='cats'] .spread canvas {
+  top: 9%;
+  height: 12%;
+}
+#journal.storybook:not(.drawer) .letter.long p {
+  font-size: 1.73vw;
+}
+#journal.storybook.drawer .storyIndex button {
+  font-size: 1.9vw;
+}
+#journal.storybook:not(.drawer) .storyRoute span {
+  font-weight: 600;
+}
+#journal.still .journalKeys {
+  transition: none;
+}

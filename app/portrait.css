@@ -1,0 +1,122 @@
+#sky-stage {
+  position: relative;
+}
+#paper-plane {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3.333333vw;
+  height: 3.333333vw;
+  pointer-events: none;
+}
+#portrait {
+  cursor: pointer;
+}
+.portrait-previous {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  pointer-events: none;
+  animation: portrait-out 800ms ease-in-out both;
+}
+@keyframes portrait-out {
+  to {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portrait-drift {
+    animation: portrait-pass 54s ease-in-out alternate infinite;
+  }
+  @keyframes portrait-pass {
+    from {
+      transform: translate(calc(-1 * var(--drift-x)), calc(-1 * var(--drift-y)));
+    }
+    to {
+      transform: translate(var(--drift-x), var(--drift-y));
+    }
+  }
+}
+#portrait-settings[open] {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  gap: 3.2vw;
+  width: 88vw;
+  height: 48vw;
+  max-height: 94vh;
+  padding: 2.4vw;
+  overflow: hidden;
+}
+#portrait-settings .portrait-sample {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+#portrait-settings p {
+  color: #c4d2d8;
+  font-size: 1.28vw;
+  margin: 0.5vw 0 1.1vw;
+  line-height: 1.35;
+}
+#portrait-settings .portrait-note {
+  margin-top: 1.35vw;
+}
+#portrait-settings small:last-child {
+  margin-top: auto;
+}
+#portrait-settings canvas {
+  width: 100%;
+  background: #000;
+}
+.portrait-form {
+  display: grid;
+  min-height: 0;
+  grid-template-rows: auto 1fr auto;
+  gap: 0.75vw;
+}
+.portrait-rows {
+  overflow-y: auto;
+  padding: 0.4vw;
+  margin: 0 -0.4vw;
+  scroll-padding: 0.45vw;
+}
+#portrait-settings button {
+  height: 3.85vw;
+  width: 100%;
+  text-align: left;
+  padding: 0 1.1vw;
+  font-size: 1.3vw;
+}
+.portrait-rows button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #26424c;
+}
+.portrait-rows span {
+  color: var(--mint);
+}
+#portrait-settings .portrait-page {
+  text-align: center;
+  font-weight: bold;
+  font-size: 1.5vw;
+  white-space: pre;
+}
+.portrait-page,
+.portrait-actions button {
+  background: #1c3b46;
+}
+.portrait-actions {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 0.75vw;
+}
+.portrait-actions button:first-child {
+  color: var(--mint);
+}
+#portrait-settings button:focus {
+  outline: 0.15vw solid var(--mint);
+  outline-offset: 1px;
+  background: #25424c;
+}
