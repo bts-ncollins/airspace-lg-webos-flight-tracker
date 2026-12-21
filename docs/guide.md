@@ -82,9 +82,9 @@ For developer testing only, the local server accepts `AIRSPACE_OPENAI_API_KEY`. 
 
 The app polls only while visible. A small anonymous area normally refreshes every four minutes. A standard authenticated area starts at 24 seconds and higher allowances can reach 15 seconds. Large areas and low credits slow the feed. Cached data can be reused on returning to a location. After five minutes, expired snapshots are removed. An authentication failure, outage or rate limit is reported separately from an empty sky.
 
-For local development use Node 24, `npm ci`, then `npm run dev` and open http://127.0.0.1:9527. Set `OPENSKY_CLIENT_ID` and `OPENSKY_CLIENT_SECRET` in the server environment for authenticated requests. These variables stay on the development machine.
+— [ADSBDB](https://www.adsbdb.com/) matches callsigns to routes. [Postcodes.io](https://postcodes.io/) converts UK postcodes to coordinates. Routes may be missing or incorrect, and estimated times are labelled. UK times follow GMT and BST.
 
-For optional TV authentication, the private provisioning tool accepts piped OpenSky JSON with `clientId` and `clientSecret` or their snake_case equivalents. Keep the JSON outside this checkout. On Windows, with an existing private file, run `Get-Content -Raw -LiteralPath $privateFile | node scripts/provision-opensky.mjs`. Never paste credentials into a command, commit them or put them in the package. Run `node scripts/provision-opensky.mjs --check` to test the protected transfer with a harmless marker. The tool uses Developer Mode SSH and stores the JSON outside the IPK in `/media/developer/apps/usr/palm/services/.com.ncoll.flightradarwebos/opensky.json`. The directory is mode 0700 and the file is mode 0600. These permissions restrict access to the Developer Mode account and privileged processes. Other code running under that same account can read it. Only use trusted development packages on the TV. For initial personal setup, run `node scripts/transfer.mjs public` after provisioning, then `npm run package`. The ignored installer.pub binds the package to the TV installer signing key. After installation and on credential changes the installer signs and encrypts the accounts for the running Luna service, which stores its private copy under its own UID. Run `node scripts/transfer.mjs install` to retry. Blue → Connections checks model access and account configuration. Check the Account indicator after a successful live refresh. Use `node scripts/provision-opensky.mjs --remove` to return to anonymous access and verify synchronisation. Remove credentials before transferring the TV or disabling Developer Mode. The credentials can persist across package updates.
+See the [installation guide](installation.md) for TV pairing, credentials and desktop environment variables.
 
 ## Development and maintenance
 
@@ -93,16 +93,6 @@ Run `npm test` to exercise the client against scripted responses and the app aga
 The original vectors are in [app/fleet](../app/fleet). Aircraft types select a family and proportions. Registration matches take priority, followed by operator and supported callsign prefixes. Inferred operators are labelled in flight details. The illustrations are representative and special liveries may differ. No third-party artwork is bundled.
 
 The optional personal index uses [tar1090-db](https://github.com/wiedehopf/tar1090-db) for aircraft types and registrations and [PlaneSlate](https://github.com/PlaneSlate/liveries) for confirmed operator assignments. Run `npm run aircraft:import` with Python 3.9+ to regenerate the ignored binary. The importer pins sources and verifies checksums. To update it, review the data format and usage terms, then update the pinned versions and checksums together. The app works without the index. Keep the index and personal IPKs private.
-
-## Build and install
-
-**`npm run package` installs the successful build on the configured TV automatically.** This project uses the existing Developer Mode device `myTV`. Set `WEBOS_DEVICE` to override it. The versioned IPK is in `dist/`. A failed installation is reported separately from packaging.
-
-- Turn on the target TV and check Developer Mode before installing. The package script does not control power.
-- `npm run install:tv` retries installation of the existing package.
-- `npm run launch:tv` opens Airspace on the TV and interrupts the foreground app.
-
-Use the [LG CLI guide](https://webostv.developer.lge.com/develop/tools/cli-dev-guide) to configure the TV profile and Developer Mode on a new machine. Keep device keys and passphrases outside the project.
 
 ### Runway cats
 
