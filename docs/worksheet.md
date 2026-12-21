@@ -20,6 +20,7 @@ Record evidence in Result. A blank result means planned. The owner authorised in
 | 157 | Connections diagnostics | Separate TV service availability, OpenSky credential errors, anonymous access, unreadable OpenAI keys and probe failures. Unreadable vault blocks legacy fallback. Full suite passed including service and browser diagnostics. |
 | 158 | 1.1.1 release | Sixth independent Claude Code Opus 5.5 review graded A with zero findings across efficiency, resilience and architecture. Large files were sampled. Two additional service tests passed for account recovery and independent developer credentials. Installed 1.1.1 on myTV and provisioned the account. Verified version, service ping, OpenSky account configuration and GPT-6.2-SOL model access. No remote launch or live flight request. |
 | 159 | GitHub documentation | Added 11 full-HD sample screenshots, README and linked operating guide. Checked local links, image dimensions and 24 ignore-rule cases in an isolated Git repository. Documentation only. |
+| 160 | Installation guide and Claude Code | Added manual CLI pairing, build, install and key lifecycle instructions plus the install-airspace project skill. Clean staged export passed npm ci, local webOS CLI 3.2.6 verification and npm test. Skill metadata and README paths validated. No live TV changes. |
 
 ## 1.0.5 · Runway Cats in Preveza
 

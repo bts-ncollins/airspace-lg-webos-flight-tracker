@@ -38,7 +38,15 @@ client_secret*.json
 *.local.js
 
 # Developer-only tools and overrides (shared .agents/skills stay in Git)
-.claude/
+/.claude/*
+!/.claude/skills/
+/.claude/skills/*
+!/.claude/skills/install-airspace/
+/.claude/skills/install-airspace/*
+!/.claude/skills/install-airspace/SKILL.md
+**/*/.claude/
+openai-key.txt
+credentials*.json
 AGENTS.override.md
 AGENTS.local.md
 __pycache__/
